@@ -1,0 +1,21 @@
+<nav class="fixed bottom-0 inset-x-0 md:hidden border-t border-stone-200 dark:border-stone-800 bg-white/95 dark:bg-stone-900/95 backdrop-blur z-40" role="navigation" aria-label="Bottom tabs">
+  <ul class="flex justify-around py-2 text-sm" role="list">
+    <li><a href="/" class="flex flex-col items-center gap-1"><span>🏠</span><span>Home</span></a></li>
+    <li><a href="{{ url_for('channel.list_channels') }}" class="flex flex-col items-center gap-1"><span>🧑‍🤝‍🧑</span><span>Communities</span></a></li>
+    <li>
+      {% if current_user.is_authenticated %}
+      <button data-modal-open="#postModal" class="flex flex-col items-center gap-1"><span>➕</span><span>Post</span></button>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}" class="flex flex-col items-center gap-1"><span>🔑</span><span>Login</span></a>
+      {% endif %}
+    </li>
+    <li><a href="#" class="flex flex-col items-center gap-1"><span>💬</span><span>Inbox</span></a></li>
+    <li>
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('profile.edit') }}" class="flex flex-col items-center gap-1"><span>🙍‍♂️</span><span>Profile</span></a>
+      {% else %}
+      <a href="{{ url_for('auth.register') }}" class="flex flex-col items-center gap-1"><span>➕</span><span>Join</span></a>
+      {% endif %}
+    </li>
+  </ul>
+</nav>

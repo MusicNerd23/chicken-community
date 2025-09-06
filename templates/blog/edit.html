@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'New' if mode == 'new' else 'Edit' }} Blog Post{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">{{ 'New' if mode == 'new' else 'Edit' }} Blog Post</h1>
+<form method="post" class="space-y-4 max-w-2xl">
+  {{ form.hidden_tag() }}
+  <div>
+    <label class="block text-sm mb-1">Title</label>
+    {{ form.title(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.title.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Meta description</label>
+    {{ form.meta_description(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.meta_description.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Hero image URL</label>
+    {{ form.hero_image_url(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.hero_image_url.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Body</label>
+    {{ form.body(rows=12, class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800 font-mono') }}
+    {% for e in form.body.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="flex items-center gap-3">
+    {{ form.submit(class_='px-4 py-2 rounded bg-brand-orange text-white hover:bg-brand-orange-light') }}
+    {% if post and current_user.has_role('admin') %}
+      <form method="post" action="{{ url_for('blog.publish', post_id=post.id) }}">
+        <button class="px-4 py-2 rounded bg-brand-teal text-white hover:bg-brand-teal-light">Publish</button>
+      </form>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}
+

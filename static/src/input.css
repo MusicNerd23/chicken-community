@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-level light/dark helpers (optional tweaks) */
+.theme-bg {
+  @apply bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-50;
+}
+
+.theme-card {
+  @apply bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 transition-transform duration-150 ease-out hover:shadow-sm motion-safe:hover:scale-[1.01];
+}
+
+.theme-link {
+  @apply text-brand-teal hover:text-brand-teal-light dark:text-brand-teal-light dark:hover:text-brand-teal;
+}
+
+/* Page fade-in for main content area */
+main { @apply motion-safe:animate-fade-in; }

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Reports{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Open Reports</h1>
+<div class="space-y-3">
+  {% for r in reports %}
+    <div class="theme-card rounded p-3 flex items-center justify-between">
+      <div>
+        <div class="text-sm">#{{ r.id }} — {{ r.target_type }} {{ r.target_id }} · {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        <div class="text-stone-700 dark:text-stone-200 line-clamp-2">{{ r.reason }}</div>
+      </div>
+      <a class="theme-link" href="{{ url_for('admin.report_detail', report_id=r.id) }}">Review</a>
+    </div>
+  {% else %}
+    <p>No open reports.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,24 @@
+<section class="space-y-4">
+  <div class="theme-card rounded p-4">
+    <h3 class="font-semibold mb-2">Trending Communities</h3>
+    <ul class="space-y-2" role="list">
+      <li><a class="theme-link" href="{{ url_for('channel.channel_detail', slug='qna') }}"># Q&A</a></li>
+      <li><a class="theme-link" href="{{ url_for('channel.channel_detail', slug='stories') }}"># Stories</a></li>
+      <li><a class="theme-link" href="{{ url_for('channel.channel_detail', slug='marketplace') }}"># Marketplace</a></li>
+    </ul>
+  </div>
+  <div class="theme-card rounded p-4">
+    <h3 class="font-semibold mb-2">Who to follow</h3>
+    <ul class="space-y-2" role="list">
+      <li><a class="theme-link" href="#">@demo</a></li>
+      <li><a class="theme-link" href="#">@alice</a></li>
+    </ul>
+  </div>
+  <div class="theme-card rounded p-4">
+    <h3 class="font-semibold mb-2">Quick Links</h3>
+    <ul class="space-y-2" role="list">
+      <li><a class="theme-link" href="{{ url_for('blog.index') }}">Blog</a></li>
+      <li><a class="theme-link" href="{{ url_for('marketplace.index') }}">Marketplace</a></li>
+    </ul>
+  </div>
+</section>

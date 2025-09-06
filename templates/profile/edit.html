@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile — Chicken Community{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-4">Edit Profile</h1>
+<form method="post" class="space-y-4 max-w-lg">
+  {{ form.hidden_tag() }}
+  <div class="flex items-center gap-4">
+    {% if current_user.avatar_url %}
+      <img src="{{ current_user.avatar_url }}" alt="avatar" class="w-16 h-16 rounded-full object-cover border border-stone-300 dark:border-stone-700" />
+    {% else %}
+      <div class="w-16 h-16 rounded-full bg-stone-200 dark:bg-stone-700" title="No avatar"></div>
+    {% endif %}
+    <div class="flex-1">
+      <label class="block text-sm mb-1">Avatar URL</label>
+      {{ form.avatar_url(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800', placeholder='https://...') }}
+      {% for e in form.avatar_url.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Bio</label>
+    {{ form.bio(rows=4, class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.bio.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <label class="inline-flex items-center gap-2">
+    {{ form.is_public_profile() }}
+    <span>Make my profile public</span>
+  </label>
+  {{ form.submit(class_='px-4 py-2 rounded bg-brand-teal text-white hover:bg-brand-teal-light') }}
+</form>
+{% endblock %}

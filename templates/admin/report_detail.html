@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Report #{{ report.id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin.reports') }}" class="theme-link">← Back to reports</a>
+<h1 class="text-2xl font-semibold mb-4">Report #{{ report.id }}</h1>
+
+<div class="theme-card rounded p-4 mb-6">
+  <div class="text-sm mb-2">Target: {{ report.target_type }} #{{ report.target_id }}</div>
+  <div class="text-sm mb-2">Reporter: {{ report.reporter_id }} · {{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+  <div>
+    <div class="font-medium mb-1">Reason</div>
+    <div class="whitespace-pre-wrap">{{ report.reason }}</div>
+  </div>
+</div>
+
+{% if target %}
+  <div class="theme-card rounded p-4 mb-6">
+    <div class="font-medium mb-2">Target Content Preview</div>
+    {% if report.target_type == 'post' %}
+      <div class="text-lg font-semibold">{{ target.title }}</div>
+      <div class="mt-1">{{ target.body }}</div>
+    {% elif report.target_type == 'comment' %}
+      <div>{{ target.body }}</div>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if report.status != 'resolved' %}
+<form method="post" class="space-y-3">
+  {{ form.hidden_tag() }}
+  <label class="block text-sm">Resolution note</label>
+  {{ form.resolution_note(rows=3, class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+  {{ form.submit(class_='px-4 py-2 rounded bg-brand-teal text-white hover:bg-brand-teal-light') }}
+</form>
+{% else %}
+  <div class="theme-card rounded p-3">Resolved by {{ report.resolved_by }} — {{ report.resolution_note }}</div>
+{% endif %}
+
+{% endblock %}
+

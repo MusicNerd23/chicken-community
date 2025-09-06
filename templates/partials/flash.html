@@ -1,0 +1,13 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="space-y-2 my-3">
+      {% for category, message in messages %}
+        <div class="theme-card rounded p-3">
+          <span class="font-medium capitalize">{{ category }}:</span>
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+

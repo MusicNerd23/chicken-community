@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Login — Chicken Community{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-4">Login</h1>
+<form method="post" class="space-y-4 max-w-sm">
+  {{ form.hidden_tag() }}
+  <div>
+    <label class="block text-sm mb-1">Email</label>
+    {{ form.email(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.email.errors %}<p class="text-sm text-red-600">{{ e }}</p>{% endfor %}
+  </div>
+  <div>
+    <label class="block text-sm mb-1">Password</label>
+    {{ form.password(class_='w-full rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800') }}
+    {% for e in form.password.errors %}{% endfor %}
+  </div>
+  <div class="flex items-center gap-3">
+    {{ form.submit(class_='px-4 py-2 rounded bg-brand-teal text-white hover:bg-brand-teal-light') }}
+    <a href="{{ url_for('auth.register') }}" class="theme-link">Create an account</a>
+  </div>
+  <p class="text-sm text-stone-600 dark:text-stone-300">_Hint: Register first if you don't have an account._</p>
+{% endblock %}
+

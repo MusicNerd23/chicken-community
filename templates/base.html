@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="min-h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Chicken Community{% endblock %}</title>
+  <link rel="manifest" href="/app/pwa/manifest.json">
+  <meta name="description" content="{% block meta_description %}{% endblock %}">
+  <!-- Modern font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Prevent FOUC: set dark class ASAP based on localStorage/system
+    (function(){
+      try {
+        const s = localStorage.getItem('theme');
+        const d = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (d) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="theme-bg min-h-screen font-sans">
+  {% include 'partials/nav.html' %}
+
+  <!-- Three-column layout: left rail / center feed / right rail -->
+  <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 grid grid-cols-12 gap-4">
+    <!-- Left rail -->
+    <aside class="hidden lg:block lg:col-span-3" role="complementary" aria-label="Sidebar navigation">
+      {% include 'partials/rail_left.html' %}
+    </aside>
+
+    <!-- Center content -->
+    <main class="col-span-12 lg:col-span-6 pb-20 md:pb-4" role="main">
+      {% include 'partials/flash.html' %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Right rail -->
+    <aside class="hidden xl:block xl:col-span-3" role="complementary" aria-label="Suggestions and trends">
+      {% include 'partials/rail_right.html' %}
+    </aside>
+  </div>
+
+  <!-- Mobile bottom tabs -->
+  {% include 'partials/bottom_tabs.html' %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/app/pwa/service-worker.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

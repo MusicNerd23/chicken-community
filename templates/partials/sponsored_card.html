@@ -1,0 +1,16 @@
+{% if sponsored %}
+<aside class="theme-card rounded p-4 border-l-4 border-brand-orange/70">
+  <div class="text-xs uppercase text-stone-500 mb-2">Sponsored</div>
+  <div class="flex gap-3 items-start">
+    {% if sponsored.image_url %}
+      <img src="{{ sponsored.image_url }}" alt="" class="w-20 h-20 object-cover rounded" />
+    {% endif %}
+    <div>
+      <div class="font-medium">{{ sponsored.title }}</div>
+      {% if sponsored.body %}<p class="text-sm text-stone-600 dark:text-stone-300">{{ sponsored.body }}</p>{% endif %}
+      {% if sponsored.link_url %}<a href="{{ sponsored.link_url }}" class="theme-link">Learn more →</a>{% endif %}
+    </div>
+  </div>
+</aside>
+{% endif %}
+

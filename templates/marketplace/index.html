@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Marketplace — Chicken Community{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-2xl font-semibold">Marketplace</h1>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('marketplace.new') }}" class="px-3 py-1 rounded bg-brand-orange text-white hover:bg-brand-orange-light">New listing</a>
+  {% else %}
+    <a href="{{ url_for('auth.login', next=url_for('marketplace.new')) }}" class="theme-link">Log in to list</a>
+  {% endif %}
+</div>
+
+<form method="get" class="mb-4">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search listings..." class="rounded border border-stone-300 dark:border-stone-700 px-3 py-2 bg-white dark:bg-stone-800 w-full md:w-1/2" />
+</form>
+
+<div class="grid md:grid-cols-2 gap-4">
+  {% for l in listings %}
+  <article class="theme-card rounded p-4">
+    <a class="theme-link text-lg font-medium" href="{{ url_for('marketplace.detail', listing_id=l.id) }}">{{ l.title }}</a>
+    {% if l.price %}<div class="text-sm text-stone-700 dark:text-stone-200">{{ l.price }}</div>{% endif %}
+    {% if l.location %}<div class="text-sm text-stone-500">{{ l.location }}</div>{% endif %}
+  </article>
+  {% else %}
+    <p>No listings yet.</p>
+  {% endfor %}
+  </div>
+{% endblock %}
+

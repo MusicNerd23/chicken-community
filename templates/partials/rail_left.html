@@ -1,0 +1,12 @@
+<nav class="space-y-1" aria-label="Primary">
+  <a href="/" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🏠 Home</a>
+  <a href="{{ url_for('channel.list_channels') }}" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🧑‍🤝‍🧑 Communities</a>
+  <a href="{{ url_for('marketplace.index') }}" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🏷️ Marketplace</a>
+  <a href="#" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">💬 Messages</a>
+  <a href="#" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🔔 Notifications</a>
+  <a href="#" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🔖 Saved</a>
+  {% if current_user.is_authenticated %}
+  <a href="{{ url_for('profile.edit') }}" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">🙍‍♂️ Profile</a>
+  {% endif %}
+  <a href="#" class="block px-3 py-2 rounded-md hover:bg-stone-100 dark:hover:bg-stone-800">⚙️ Settings</a>
+</nav>

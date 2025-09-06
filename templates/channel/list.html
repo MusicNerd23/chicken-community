@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Channels — Chicken Community{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Channels</h1>
+<ul class="grid md:grid-cols-2 gap-4 motion-safe:animate-fade-in">
+  {% for c in channels %}
+    <li class="theme-card rounded p-4">
+      <a class="theme-link text-lg font-medium" href="{{ url_for('channel.channel_detail', slug=c.slug) }}">#{{ c.name }}</a>
+      {% if c.description %}<p class="text-sm text-stone-600 dark:text-stone-300 mt-1">{{ c.description }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  {% if not channels %}
+    <li>No channels yet.</li>
+  {% endif %}
+  </ul>
+{% endblock %}

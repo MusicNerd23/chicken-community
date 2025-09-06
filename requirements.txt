@@ -1,0 +1,10 @@
+flask
+flask_sqlalchemy
+flask_login
+flask_wtf
+flask_migrate
+flask_limiter
+python-dotenv
+email-validator
+werkzeug
+pillow

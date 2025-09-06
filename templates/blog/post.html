@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — Blog{% endblock %}
+{% block meta_description %}{{ post.meta_description or '' }}{% endblock %}
+{% block meta %}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "datePublished": (post.published_at or post.created_at).isoformat() if post.published_at or post.created_at,
+    "author": {"@type": "Person", "name": post.author.username},
+    "image": post.hero_image_url or ''
+  } | tojson | safe }}
+  </script>
+{% endblock %}
+{% block content %}
+<article class="prose dark:prose-invert max-w-none">
+  <h1>{{ post.title }}</h1>
+  {% if post.hero_image_url %}
+    <img src="{{ post.hero_image_url }}" alt="" class="rounded" />
+  {% endif %}
+  <p class="text-sm text-stone-500">By {{ post.author.username }} · {{ (post.published_at or post.created_at).strftime('%Y-%m-%d') }}</p>
+  <div class="mt-4">
+    {{ post.body | e | replace('\n', '<br>') | safe }}
+  </div>
+</article>
+{% endblock %}
+
